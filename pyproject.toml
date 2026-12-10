@@ -1,0 +1,108 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zpd-forge"
+version = "0.1.0"
+description = "Open-ended ZPD curriculum generator, MAP-Elites quality-diversity explorer, bounded Kripke invariant checker, and Gittins-index R&D compute allocator."
+readme = "README.md"
+authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = [
+    "curriculum-learning",
+    "zpd",
+    "map-elites",
+    "quality-diversity",
+    "model-checking",
+    "kripke-structure",
+    "gittins-index",
+    "bandits",
+    "mcp",
+    "rust",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.100.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "bandit>=1.7.0",
+    "build>=1.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/zpd-forge"
+Repository = "https://github.com/skupriienko/zpd-forge.git"
+Issues = "https://github.com/skupriienko/zpd-forge/issues"
+Portfolio = "https://skupriienko.github.io/#ai-lab"
+
+[project.scripts]
+zpd-forge = "zpd_forge.cli:main"
+zpd-forge-mcp = "zpd_forge.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+zpd_forge = ["py.typed", "rust_core/py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+addopts = "-W error"
+markers = ["fuzz_long: long-running fuzzing"]
+
+[tool.mutmut]
+paths_to_mutate = [
+    "src/zpd_forge/frontier.py",
+    "src/zpd_forge/map_elites.py",
+    "src/zpd_forge/model_check.py",
+    "src/zpd_forge/allocator.py",
+]
+tests_dir = ["tests/"]
+also_copy = ["pyproject.toml", "README.md", "LICENSE", "NOTICE", "examples/", "src/zpd_forge/"]
+pytest_add_cli_args = ["-p", "no:randomly", "-p", "no:cacheprovider"]
+pytest_add_cli_args_test_selection = ["-m", "not fuzz_long"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
