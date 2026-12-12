@@ -150,14 +150,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             initial = ["init"]
             transitions = {"init": ["ready"], "ready": ["done"], "done": ["ready"]}
             forbidden = {"panic"}
-        res = check_invariants(
+        check_res = check_invariants(
             initial,
             transitions,
             lambda s: s not in forbidden,
             max_depth=int(args.max_depth),
         )
-        _emit(res.to_dict(), as_json=as_json)
-        return 0 if res.status == "SAFE" else 1
+        _emit(check_res.to_dict(), as_json=as_json)
+        return 0 if check_res.status == "SAFE" else 1
 
     if args.command == "allocate":
         if args.input:

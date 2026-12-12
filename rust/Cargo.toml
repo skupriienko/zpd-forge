@@ -1,6 +1,6 @@
 [package]
 name = "zpd_forge_core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure Safe Rust mathematical kernel and JSON-over-stdio worker for zpd-forge."

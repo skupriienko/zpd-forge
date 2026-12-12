@@ -109,7 +109,7 @@ def call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         max_depth = int(arguments.get("max_depth", 64))
         max_states = int(arguments.get("max_states", 10_000))
         check_deadlock = bool(arguments.get("check_deadlock", True))
-        res = check_invariants(
+        check_res = check_invariants(
             initial,
             transitions,
             lambda s: s not in forbidden,
@@ -117,7 +117,7 @@ def call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             max_states=max_states,
             check_deadlock=check_deadlock,
         )
-        return res.to_dict()
+        return check_res.to_dict()
 
     if name == "zpd_allocate_budget":
         arms = [
