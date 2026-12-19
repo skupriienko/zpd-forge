@@ -62,9 +62,7 @@ class ElitesGrid:
     def map_features(self, features: Sequence[float]) -> tuple[int, ...]:
         """Map continuous feature vector to discrete N-dimensional cell index."""
         if len(features) != len(self.dimensions):
-            raise ValueError(
-                f"Expected {len(self.dimensions)} features, got {len(features)}"
-            )
+            raise ValueError(f"Expected {len(self.dimensions)} features, got {len(features)}")
         cell = compute_grid_cell(
             [float(f) for f in features],
             [d.min_val for d in self.dimensions],

@@ -7,7 +7,7 @@ from .frontier import TaskCandidate, ZPDMutation, mutate_task_difficulty, select
 from .map_elites import BehaviorDimension, EliteEntry, ElitesGrid
 from .model_check import CheckResult, check_invariants
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 BWI_LINEAGE: dict[str, dict[str, str]] = {
     "PROTO-V49-05": {

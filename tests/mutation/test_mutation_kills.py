@@ -32,8 +32,12 @@ def test_mutation_kill_elites_equal_fitness_does_not_replace() -> None:
 
 def test_mutation_kill_bfs_depth_bound_respected() -> None:
     transitions = {"s0": ["s1"], "s1": ["s2"], "s2": ["bad"], "bad": []}
-    shallow = check_invariants(["s0"], transitions, lambda s: s != "bad", max_depth=1, check_deadlock=False)
-    deep = check_invariants(["s0"], transitions, lambda s: s != "bad", max_depth=3, check_deadlock=False)
+    shallow = check_invariants(
+        ["s0"], transitions, lambda s: s != "bad", max_depth=1, check_deadlock=False
+    )
+    deep = check_invariants(
+        ["s0"], transitions, lambda s: s != "bad", max_depth=3, check_deadlock=False
+    )
     assert shallow.status == "SAFE"
     assert deep.status == "VIOLATION"
     assert deep.counterexample == ["s0", "s1", "s2", "bad"]

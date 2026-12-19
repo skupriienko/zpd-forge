@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zpd-forge"
-version = "0.1.1"
+version = "0.1.2"
 description = "Open-ended ZPD curriculum generator, MAP-Elites quality-diversity explorer, bounded Kripke invariant checker, and Gittins-index R&D compute allocator."
 readme = "README.md"
 authors = [

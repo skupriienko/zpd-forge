@@ -102,8 +102,7 @@ def call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name == "zpd_model_check":
         initial = [str(s) for s in (arguments.get("initial_states") or [])]
         transitions = {
-            str(k): [str(v) for v in vs]
-            for k, vs in (arguments.get("transitions") or {}).items()
+            str(k): [str(v) for v in vs] for k, vs in (arguments.get("transitions") or {}).items()
         }
         forbidden = {str(s) for s in (arguments.get("forbidden_states") or [])}
         max_depth = int(arguments.get("max_depth", 64))
@@ -268,7 +267,9 @@ def run_self_test() -> dict[str, Any]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run Stdio JSON-RPC 2.0 MCP server loop or --self-test."""
-    parser = argparse.ArgumentParser(prog="zpd-forge-mcp", description="Stdio MCP server for zpd-forge.")
+    parser = argparse.ArgumentParser(
+        prog="zpd-forge-mcp", description="Stdio MCP server for zpd-forge."
+    )
     parser.add_argument("--self-test", action="store_true", help="Run deterministic MCP self-test.")
     args = parser.parse_args(argv)
 

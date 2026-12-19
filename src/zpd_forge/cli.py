@@ -44,17 +44,23 @@ def build_parser() -> argparse.ArgumentParser:
     lin_p = sub.add_parser("lineage", help="Show BWI-328..331 -> PROTO-V49-05 lineage.")
     lin_p.add_argument("--json", action="store_true", dest="sub_json", help="Emit JSON output.")
 
-    doc_p = sub.add_parser("doctor", help="Check runtime, Pure Safe Rust worker, and fallback parity.")
+    doc_p = sub.add_parser(
+        "doctor", help="Check runtime, Pure Safe Rust worker, and fallback parity."
+    )
     doc_p.add_argument("--json", action="store_true", dest="sub_json", help="Emit JSON output.")
 
     fr_p = sub.add_parser("frontier", help="BWI-328: Mutate & rank tasks by ZPD binary entropy.")
-    fr_p.add_argument("--pass-rate", type=float, default=0.5, help="Single task pass rate in [0, 1].")
+    fr_p.add_argument(
+        "--pass-rate", type=float, default=0.5, help="Single task pass rate in [0, 1]."
+    )
     fr_p.add_argument("--difficulty", type=float, default=0.5, help="Current task difficulty.")
     fr_p.add_argument("--input", default="", help="Optional JSON file with {'tasks': [...]}.")
     fr_p.add_argument("--json", action="store_true", dest="sub_json", help="Emit JSON output.")
 
     el_p = sub.add_parser("elites", help="BWI-329: Insert candidates into N-D MAP-Elites grid.")
-    el_p.add_argument("--bins", type=int, default=10, help="Bins per dimension for default 2D grid.")
+    el_p.add_argument(
+        "--bins", type=int, default=10, help="Bins per dimension for default 2D grid."
+    )
     el_p.add_argument("--input", default="", help="Optional JSON file with dimensions & items.")
     el_p.add_argument("--json", action="store_true", dest="sub_json", help="Emit JSON output.")
 
@@ -64,7 +70,9 @@ def build_parser() -> argparse.ArgumentParser:
     ck_p.add_argument("--json", action="store_true", dest="sub_json", help="Emit JSON output.")
 
     al_p = sub.add_parser("allocate", help="BWI-331: Gittins/Bayesian-UCB R&D budget allocator.")
-    al_p.add_argument("--budget", type=float, default=10.0, help="Total compute budget to allocate.")
+    al_p.add_argument(
+        "--budget", type=float, default=10.0, help="Total compute budget to allocate."
+    )
     al_p.add_argument("--input", default="", help="Optional JSON file with {'arms': [...]}.")
     al_p.add_argument("--json", action="store_true", dest="sub_json", help="Emit JSON output.")
 
@@ -106,7 +114,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 for t in data.get("tasks", [])
             ]
         else:
-            tasks = [TaskCandidate(task_id="task-0", difficulty=args.difficulty, pass_rate=args.pass_rate)]
+            tasks = [
+                TaskCandidate(
+                    task_id="task-0", difficulty=args.difficulty, pass_rate=args.pass_rate
+                )
+            ]
         res = select_frontier(tasks)
         _emit({"count": len(res), "mutations": [m.to_dict() for m in res]}, as_json=as_json)
         return 0
@@ -136,7 +148,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             ]
         grid = ElitesGrid(dims)
         for item in items:
-            grid.insert(str(item["item_id"]), float(item["fitness"]), [float(x) for x in item["features"]])
+            grid.insert(
+                str(item["item_id"]), float(item["fitness"]), [float(x) for x in item["features"]]
+            )
         _emit(grid.to_dict(), as_json=as_json)
         return 0
 
@@ -144,7 +158,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.input:
             data = _load_json_input(args.input)
             initial = [str(s) for s in data.get("initial_states", [])]
-            transitions = {str(k): [str(v) for v in vs] for k, vs in data.get("transitions", {}).items()}
+            transitions = {
+                str(k): [str(v) for v in vs] for k, vs in data.get("transitions", {}).items()
+            }
             forbidden = {str(s) for s in data.get("forbidden_states", [])}
         else:
             initial = ["init"]
@@ -177,11 +193,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             arms = [
                 ArmState("hypothesis-alpha", alpha=5.0, beta=2.0),
                 ArmState("hypothesis-beta", alpha=2.0, beta=4.0),
-                ArmState("hypothesis-gamma", alpha=1.0, beta=6.0, consecutive_failures=5, halted=True, halt_reason="consecutive_failures>=5"),
+                ArmState(
+                    "hypothesis-gamma",
+                    alpha=1.0,
+                    beta=6.0,
+                    consecutive_failures=5,
+                    halted=True,
+                    halt_reason="consecutive_failures>=5",
+                ),
             ]
         alloc = GittinsAllocator(arms)
         decisions = alloc.allocate(float(args.budget))
-        _emit({"total_budget": float(args.budget), "decisions": [d.to_dict() for d in decisions]}, as_json=as_json)
+        _emit(
+            {"total_budget": float(args.budget), "decisions": [d.to_dict() for d in decisions]},
+            as_json=as_json,
+        )
         return 0
 
     return 2

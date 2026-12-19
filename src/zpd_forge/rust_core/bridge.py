@@ -83,7 +83,9 @@ def grid_cell_py(
     out: list[int] = []
     for i in range(n):
         b = bins[i]
-        if b <= 0 or not (math.isfinite(coords[i]) and math.isfinite(mins[i]) and math.isfinite(maxs[i])):
+        if b <= 0 or not (
+            math.isfinite(coords[i]) and math.isfinite(mins[i]) and math.isfinite(maxs[i])
+        ):
             return None
         span = maxs[i] - mins[i]
         norm = 0.0 if span <= 0.0 else max(0.0, min(1.0, (coords[i] - mins[i]) / span))

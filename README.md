@@ -70,3 +70,8 @@ cargo test -j 2 --manifest-path rust/Cargo.toml
 pytest -q -W error tests
 ruff check src tests examples
 ```
+
+## When NOT to Use
+
+- Do **not** use `zpd-forge` for static supervised datasets where curriculum difficulty and novelty archives are fixed.
+- Do **not** use `zpd-forge` for unbounded SMT theorem proving on arbitrary-precision real arithmetic.

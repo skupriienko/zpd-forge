@@ -98,8 +98,7 @@ def select_frontier(
 ) -> list[ZPDMutation]:
     """Evaluate and rank tasks by ZPD priority (in-band + maximal binary entropy)."""
     mutations = [
-        mutate_task_difficulty(t, low=low, high=high, step=step, use_rust=use_rust)
-        for t in tasks
+        mutate_task_difficulty(t, low=low, high=high, step=step, use_rust=use_rust) for t in tasks
     ]
     mutations.sort(
         key=lambda m: (

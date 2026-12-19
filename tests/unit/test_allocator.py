@@ -8,10 +8,12 @@ from zpd_forge.allocator import ArmState, GittinsAllocator
 
 
 def test_allocator_conserves_budget_and_prefers_strong_arm() -> None:
-    alloc = GittinsAllocator([
-        ArmState("strong", alpha=8.0, beta=2.0),
-        ArmState("weak", alpha=2.0, beta=8.0),
-    ])
+    alloc = GittinsAllocator(
+        [
+            ArmState("strong", alpha=8.0, beta=2.0),
+            ArmState("weak", alpha=2.0, beta=8.0),
+        ]
+    )
     decisions = alloc.allocate(total_budget=5.0, step_cost=1.0)
     by_id = {d.arm_id: d for d in decisions}
     assert sum(d.allocated_budget for d in decisions) == pytest.approx(5.0)

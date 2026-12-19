@@ -8,10 +8,12 @@ from zpd_forge.map_elites import BehaviorDimension, ElitesGrid
 
 
 def test_elites_insert_replaces_only_on_strict_improvement() -> None:
-    grid = ElitesGrid([
-        BehaviorDimension("x", 0.0, 1.0, 5),
-        BehaviorDimension("y", 0.0, 1.0, 5),
-    ])
+    grid = ElitesGrid(
+        [
+            BehaviorDimension("x", 0.0, 1.0, 5),
+            BehaviorDimension("y", 0.0, 1.0, 5),
+        ]
+    )
     ok1, cell1 = grid.insert("a", fitness=0.5, features=[0.1, 0.1])
     ok2, cell2 = grid.insert("b", fitness=0.4, features=[0.1, 0.1])
     ok3, cell3 = grid.insert("c", fitness=0.8, features=[0.1, 0.1])
